@@ -4,6 +4,7 @@
 
 - The translate route now accepts any page served by the same host (loopback, LAN address, reverse proxy, Desktop `dsh-app:`), while still rejecting cross-site calls with 403. Previously only loopback origins were accepted, which broke use from another device.
 - Touch selections now raise the pill as well: the client also follows `selectionchange` (debounced), because long-press selection fires no `mouseup`.
+- README: Chinese is now the default page (`README.md`), English moved to `README.en.md`.
 - README: added a platform and device guide (Windows, macOS, Linux, ARM64, HarmonyOS and other devices that open the Web UI only), and reworded the scope note.
 
 ## 1.0.0 — 2026-12-11

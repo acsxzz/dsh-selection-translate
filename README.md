@@ -3,53 +3,53 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-0.2.x-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
 
-[中文说明 →](README.zh-CN.md)
+[English →](README.en.md)
 
-**Select-to-translate for DSH**
+**DSH 的划词翻译功能**
 
-**Select any text inside DeepSeek Harness, click Translate, and read it in Chinese — right next to what you selected.**
+**在 DeepSeek Harness 里选中任意文字，点「翻译」，中文译文就显示在选区旁边。**
 
-The plugin is plain JavaScript — zero dependencies, no native modules, no platform checks — so it does not care about your OS or chip: Windows, macOS and Linux behave the same on x64 or ARM64, and a HarmonyOS PC, tablet or phone works too as long as it can open the DSH Web UI. I have only verified it on Windows DSH Desktop; feedback from other platforms is welcome in the issues.
+插件是纯 JavaScript：零依赖、没有原生模块、没有平台判断，所以**不挑系统和芯片**——Windows、macOS、Linux 的 x64 / ARM64 行为一致，鸿蒙电脑、平板、手机只要能打开 DSH 的 Web 界面也能用。我只在 Windows 版 DSH Desktop 上验证过，其它平台欢迎开 issue 反馈。
 
-It is tuned for English → Chinese. No Desktop build for your device, or want to use it from another one? See [Platforms and devices](#platforms-and-devices). If it still does not work, paste the prompt below into your own AI and let it adapt the plugin:
-DeepSeek Harness replies often contain English I cannot read. I need a select-to-translate feature, and it should turn on automatically every time I start DSH.
+目前主要按「英 → 中」用。设备上没有 Desktop 安装包、或者想换台设备用，见 [平台与设备](#平台与设备)。实在跑不通，把下面这段提示词丢给 AI，让它按你的环境改：
+DEEPSEEK HARNESS的回复经常会冒出一些我看不懂的英文，我需要一个划词翻译功能，并且每次开启DSH时都能自动开启这个功能。
 
-![A selected paragraph, a Translate pill, and the translated card beside it](docs/preview.svg)
+![选中一段文字，出现「翻译」按钮，旁边弹出译文卡片](docs/preview.svg)
 
-DeepSeek Harness (DSH) models sometimes answer in English. This plugin turns any selection — a reply, a stack trace, a log line, a settings label — into a small card with a Chinese translation, without leaving the page or switching tabs.
+DeepSeek Harness（DSH）的回复里常夹着英文。这个插件把任何选区——一条回复、一段报错、一行日志、一个设置项——变成一张带中文译文的小卡片，不用离开页面，也不用切到别的翻译网站。
 
-- **No API key, no account, no quota.** It reuses the translator service that ships with DSH (Bing by default, Google optional).
-- **Nothing to build.** Plain JavaScript: one host file, one browser file, zero runtime dependencies.
-- **Only the text you click leaves your machine.** No background requests, no cache, nothing written to the session log, no model context.
+- **不要 API Key、不要账号、不消耗额度。** 复用 DSH 自带的翻译服务（默认 Bing，可换 Google）。
+- **不用构建。** 纯 JavaScript：一个宿主文件、一个浏览器文件，零运行时依赖。
+- **只有你点的那段文字会离开本机。** 没有后台请求、没有缓存、不写会话日志、不占模型上下文。
 
-## Install
+## 安装
 
 ```sh
 git clone https://github.com/acsxzz/dsh-selection-translate.git
 ```
 
-In DSH open **Plugins → Add plugin** and pick the cloned folder. The bundle enables itself; if the window was already open, reload the page once.
+在 DSH 里打开 **Plugins → Add plugin**，选中克隆下来的目录。bundle 会自己启用；如果窗口本来就开着，刷新一次页面即可。
 
-Installation links the folder, so keep it where it is — moving or deleting the clone breaks the plugin at the next start.
+安装方式是「链接目录」，所以别挪走、别删掉这个克隆目录，否则下次启动时插件会失效。
 
-## Platforms and devices
+## 平台与设备
 
-The plugin does not pick a platform; what changes is **how you run DSH**. Pick one row:
+插件本身不挑平台，差别只在**你怎么把 DSH 跑起来**。选一行：
 
-| Your device | How to run DSH | How to install the plugin |
+| 你的设备 | 怎么跑 DSH | 插件怎么装 |
 |---|---|---|
-| Windows x64 / ARM64 | Install DSH Desktop and open it | **Plugins → Add plugin**, pick this folder |
-| macOS (Intel / Apple Silicon) | Use the Desktop build if there is one; otherwise the CLI route below | Same, nothing to compile |
-| Linux (x64 / ARM64) | Install Node ≥ 24.9, `npm i -g @deepseek-ai/dsh`, run `dsh web`; it prints the URL | Install from that printed UI |
-| HarmonyOS PC / tablet / phone / other devices | Do not install DSH there: run `dsh web` on a computer in the same network, then open the printed URL in the device's browser | The plugin travels with the page: install once, use everywhere |
+| Windows x64 / ARM64 | 装 DSH Desktop，打开即用 | **Plugins → Add plugin**，选本仓库目录 |
+| macOS（Intel / Apple Silicon） | 有 Desktop 安装包就用它；没有就用下面的命令行方式 | 同上，不需要编译 |
+| Linux（x64 / ARM64） | 装 Node ≥ 24.9，`npm i -g @deepseek-ai/dsh`，运行 `dsh web`，终端会打印访问地址 | 在打印出来的界面里装 |
+| 鸿蒙电脑 / 平板 / 手机 / 其它设备 | 不用在这台设备上装 DSH：在同一网络的电脑上跑 `dsh web`，用这台设备的浏览器打开那个地址 | 插件跟着页面走，装一次，所有设备都能用 |
 
-Notes:
+要点：
 
-- `dsh web` is DSH's own Web mode. The printed URL is the full UI — the same Web UI as Desktop; it may carry an access token, so open the complete URL.
-- The plugin has two halves: the pill and the card run in the browser of the device you are using, while the translation leaves from **the machine running DSH**. A tablet or a HarmonyOS PC only displays and interacts, so performance there does not matter.
-- On touch devices (phones, tablets) select text with a long press; the pill appears once the selection settles. On a keyboard, `Ctrl+Shift+Y` (`⌘+Shift+Y`) works too.
-- No native modules: on ARM64 there is **nothing to compile**, so "unsupported architecture" does not apply.
-- The Web server listens on `127.0.0.1` by default (this machine only). To use it from another device, point `webserver`'s `host` at the machine's LAN address in your profile, then open the printed URL. DSH documents that binding a non-loopback address exposes routes that carry no authentication of their own, so do this only on a trusted network:
+- `dsh web` 是 DSH 自带的 Web 模式，打印出来的地址就是完整界面，和 Desktop 里是同一个 Web UI；地址里可能带访问令牌，直接用完整地址打开。
+- 插件分两半：按钮和卡片在你当前设备的浏览器里跑，译文由**跑 DSH 的那台机器**发出去。所以平板、鸿蒙电脑、手机只负责显示和交互，跟性能无关。
+- 触摸设备（手机、平板）用长按选择文字，按钮会在选区稳定后出现；桌面端还可以用 `Ctrl+Shift+Y`。
+- 没有原生模块，ARM64 上**不需要编译任何东西**，不存在「架构不支持」。
+- Web 服务默认只监听 `127.0.0.1`（只有本机能访问）。要让别的设备用，把 profile 里 `webserver` 的 `host` 改成这台机器的局域网 IP，再用打印的地址访问。官方文档提醒：绑定非回环地址后，未鉴权的路由会暴露，**只在可信网络里这么做**：
 
 ```yaml
 - id: webserver
@@ -58,77 +58,77 @@ Notes:
     host: 192.168.1.20
 ```
 
-- The route accepts same-origin requests only, so no other website can call your translation. Loopback, LAN, reverse proxies and the Desktop `dsh-app:` page all work; cross-site calls get 403.
+- 这条路由只接受与页面同源的请求（防止别的网站调用你的翻译）。本机、局域网、反向代理、Desktop 的 `dsh-app:` 页面都支持，跨站一律 403。
 
-## Use
+## 怎么用
 
-| You do | You get |
+| 你做什么 | 会发生什么 |
 |---|---|
-| Drag-select text | A **Translate** pill appears under the selection |
-| Click it | The card shows the Chinese translation |
-| `Ctrl+Shift+Y` / `⌘+Shift+Y` | Translate the current selection without clicking |
-| `Esc`, `×`, or click elsewhere | Close the card |
-| **Copy** | Put the translation on the clipboard |
+| 拖选一段文字 | 选区下方出现 **翻译** 按钮 |
+| 点它 | 卡片显示中文译文 |
+| `Ctrl+Shift+Y`（macOS `⌘+Shift+Y`） | 不点按钮，直接翻译当前选区 |
+| `Esc`、`×`、点别处 | 关闭卡片 |
+| **复制** | 把译文放进剪贴板 |
 
-Selections inside inputs and editors are ignored on purpose: there the selection means editing, not reading. Selections that are already Chinese are detected locally and never sent anywhere.
+输入框和编辑器里的选区会被忽略——在那里选区代表"编辑"，不是"阅读"。本来就是中文的选区会在本地识别并跳过，不会发出去。
 
-## Configuration
+## 配置
 
-Edit `cordis.patch.yml` inside the installed folder, then toggle the bundle off and on under **Plugins** to apply it.
+改安装目录里的 `cordis.patch.yml`，然后在 **Plugins** 里把这个 bundle 关掉再打开，配置才生效。
 
-| Field | Default | Meaning |
+| 字段 | 默认 | 说明 |
 |---|---|---|
-| `provider` | `bing` | `bing` or `google` — anonymous endpoints only |
-| `targetLanguage` | `zh-CN` | BCP 47 tag; set `en` for Chinese-to-English |
-| `sourceLanguage` | `auto` | `auto`, or an explicit tag such as `en` |
-| `maxChars` | `1200` | UTF-16 characters sent per request (the translator caps at 4000) |
+| `provider` | `bing` | `bing` 或 `google`，只支持匿名端点 |
+| `targetLanguage` | `zh-CN` | BCP 47 标签；填 `en` 就是中译英 |
+| `sourceLanguage` | `auto` | `auto`，或写死源语言如 `en` |
+| `maxChars` | `1200` | 单次发送的字符数（翻译服务上限 4000） |
 
-## How it works
+## 怎么实现的
 
-Two halves, one route:
+两半，一条路由：
 
-- `index.js` (host) registers `POST /selection-translate/translate` and forwards the fragment to DSH's `ctx.translator`, then returns plain text.
-- `client.js` (browser) registers into the frame-wide `shell.overlay` slot. It watches text selections, renders the pill and the card, and calls the route.
+- `index.js`（宿主端）注册 `POST /selection-translate/translate`，把文字转给 DSH 的 `ctx.translator`，返回纯文本。
+- `client.js`（浏览器端）注册进全局的 `shell.overlay` 槽：监听选区、渲染按钮和卡片、调用上面那条路由。
 
-The bundle's `cordis.patch.yml` also mounts `@deepseek-ai/dsh-experimental-translator` under the row id `translator`. That is the same id the official reasoning-translation bundle uses, so enabling both never mounts two providers of the same service.
+bundle 的 `cordis.patch.yml` 还会挂上 `@deepseek-ai/dsh-experimental-translator`，行 id 叫 `translator`。这和官方「推理翻译」bundle 用的是同一个 id，所以两个都启用也不会重复挂载同一个服务。
 
-## Privacy
+## 隐私
 
-- The selected text is sent only when you click **Translate** or press the shortcut.
-- It goes to your local DSH host, which forwards it to `edge.microsoft.com` / `bing.com` or `translate.googleapis.com`, depending on `provider`.
-- Requests carry no cookies, no credentials, and no redirects, and never fall back to another provider.
-- Nothing is persisted: no session records, no local cache, no analytics.
-- The route accepts same-origin requests only.
+- 只有你点「翻译」或按快捷键时，选中的文字才会发出去。
+- 它先到你本机的 DSH 服务，再由它转给 `edge.microsoft.com` / `bing.com` 或 `translate.googleapis.com`（取决于 `provider`）。
+- 请求不带 Cookie、不带凭证、不跟随重定向，也不会自动换提供商。
+- 什么都不持久化：不写会话记录、不做本地缓存、没有统计。
+- 路由只接受同源请求。
 
-## Compatibility
+## 兼容性
 
-Built and verified against DeepSeek Harness `0.2.2-rc.5` (Desktop, Windows). DSH's client slot and host service APIs are internals and can change between releases; if a newer DSH breaks the plugin, open an issue.
+在 DeepSeek Harness `0.2.2-rc.5`（Desktop，Windows）上开发并验证。DSH 的客户端槽和宿主服务接口属于内部接口，版本之间可能变化；新版本 DSH 上不能用的话，欢迎开 issue。
 
-## Troubleshooting
+## 常见问题
 
-| Symptom | Cause and fix |
+| 现象 | 原因与处理 |
 |---|---|
-| The pill shows a raw key such as `trigger` | The browser bundle is stale — reload the page once |
-| "Translation is unavailable" | The `translator` row did not mount — toggle the bundle, then check its rows under **Plugins** |
-| No pill after selecting | The selection is inside an input or editor, or contains no letters |
-| The card says the text is already Chinese | zh→zh is skipped locally on purpose |
-| A red error with retry | The anonymous endpoint was unreachable, rate-limited, or timed out (15 s) |
+| 按钮显示成 `trigger` 这类键名 | 浏览器端 bundle 是旧的 —— 刷新一次页面 |
+| 提示「翻译服务不可用」 | `translator` 行没挂上 —— 把 bundle 关掉再打开，再检查 **Plugins** 里的行 |
+| 划词后没反应 | 选区在输入框/编辑器里，或者里面没有字母 |
+| 卡片说「选中的内容已经是中文」 | 中译中在本地被跳过了，这是有意的 |
+| 出现红色报错和「重试」 | 匿名端点不通、被限流，或超过 15 秒超时 |
 
-## Development
+## 开发
 
-| File | Role |
+| 文件 | 作用 |
 |---|---|
-| `index.js` | Host half: the route and the `ctx.translator` call |
-| `client.js` | Browser half: overlay UI, selection handling, request lifecycle |
-| `cordis.patch.yml` | Bundle rows and the default config |
-| `locale/*.json` | Plugin title and description shown in **Plugins** |
+| `index.js` | 宿主端：路由 + 调 `ctx.translator` |
+| `client.js` | 浏览器端：浮层 UI、选区处理、请求生命周期 |
+| `cordis.patch.yml` | bundle 行与默认配置 |
+| `locale/*.json` | **Plugins** 里显示的插件标题和说明 |
 
-There is no build step: the browser half is a `window.__ModuleLoader__` factory that receives React from the page's module table, so nothing is compiled or bundled.
+没有构建步骤：浏览器端就是一个 `window.__ModuleLoader__` 工厂，React 从页面模块表里拿，不打包、不编译。
 
-## License
+## 许可证
 
 [MIT](LICENSE)
 
 ---
 
-If this saves you a lookup, a star helps other DSH users find it.
+如果它帮你少查了一次词典，点个 star 能让更多 DSH 用户找到它。
