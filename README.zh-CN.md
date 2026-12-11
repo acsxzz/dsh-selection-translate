@@ -1,5 +1,8 @@
 # dsh-selection-translate
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-0.2.x-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
+
 [English →](README.md)
 
 **在 DeepSeek Harness 里选中任意文字，点「翻译」，中文译文就显示在选区旁边。**

@@ -1,5 +1,8 @@
 # dsh-selection-translate
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-0.2.x-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
+
 [中文说明 →](README.zh-CN.md)
 
 **Select any text inside DeepSeek Harness, click Translate, and read it in Chinese — right next to what you selected.**
