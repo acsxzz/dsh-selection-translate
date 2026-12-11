@@ -68,7 +68,14 @@ function sendJson(res, status, payload) {
   }
 }
 
-/** Accept only same-document callers: the GUI page itself. */
+/**
+ * Accept only callers whose page was served by this same host.
+ *
+ * A browser sends `Origin` on a same-origin POST, and that origin can be a LAN
+ * address, a reverse-proxy host name or a Desktop `dsh-app:` page. Comparing it
+ * with the request's own Host header keeps the "same-origin only" property for
+ * every deployment shape instead of hard-coding loopback.
+ */
 function sameOrigin(req) {
   const headers = (req && req.headers) || {};
   if (String(headers['sec-fetch-site'] || '') === 'cross-site') return false;
@@ -78,6 +85,9 @@ function sameOrigin(req) {
   try {
     const url = new URL(origin);
     if (url.protocol === 'dsh-app:') return true;
+    const forwarded = String(headers['x-forwarded-host'] || '').split(',')[0].trim().toLowerCase();
+    const host = forwarded !== '' ? forwarded : String(headers.host || '').toLowerCase();
+    if (host !== '' && url.host.toLowerCase() === host) return true;
     return ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(url.hostname);
   } catch {
     return false;

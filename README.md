@@ -9,7 +9,9 @@
 
 **Select any text inside DeepSeek Harness, click Translate, and read it in Chinese — right next to what you selected.**
 
-So far this is English only, and I built it on a Windows machine. If you are on a Mac or a HarmonyOS PC, take the prompt below and let your own AI generate the plugin:
+The plugin is plain JavaScript — zero dependencies, no native modules, no platform checks — so it does not care about your OS or chip: Windows, macOS and Linux behave the same on x64 or ARM64, and a HarmonyOS PC, tablet or phone works too as long as it can open the DSH Web UI. I have only verified it on Windows DSH Desktop; feedback from other platforms is welcome in the issues.
+
+It is tuned for English → Chinese. No Desktop build for your device, or want to use it from another one? See [Platforms and devices](#platforms-and-devices). If it still does not work, paste the prompt below into your own AI and let it adapt the plugin:
 DeepSeek Harness replies often contain English I cannot read. I need a select-to-translate feature, and it should turn on automatically every time I start DSH.
 
 ![A selected paragraph, a Translate pill, and the translated card beside it](docs/preview.svg)
@@ -29,6 +31,33 @@ git clone https://github.com/acsxzz/dsh-selection-translate.git
 In DSH open **Plugins → Add plugin** and pick the cloned folder. The bundle enables itself; if the window was already open, reload the page once.
 
 Installation links the folder, so keep it where it is — moving or deleting the clone breaks the plugin at the next start.
+
+## Platforms and devices
+
+The plugin does not pick a platform; what changes is **how you run DSH**. Pick one row:
+
+| Your device | How to run DSH | How to install the plugin |
+|---|---|---|
+| Windows x64 / ARM64 | Install DSH Desktop and open it | **Plugins → Add plugin**, pick this folder |
+| macOS (Intel / Apple Silicon) | Use the Desktop build if there is one; otherwise the CLI route below | Same, nothing to compile |
+| Linux (x64 / ARM64) | Install Node ≥ 24.9, `npm i -g @deepseek-ai/dsh`, run `dsh web`; it prints the URL | Install from that printed UI |
+| HarmonyOS PC / tablet / phone / other devices | Do not install DSH there: run `dsh web` on a computer in the same network, then open the printed URL in the device's browser | The plugin travels with the page: install once, use everywhere |
+
+Notes:
+
+- `dsh web` is DSH's own Web mode. The printed URL is the full UI — the same Web UI as Desktop; it may carry an access token, so open the complete URL.
+- The plugin has two halves: the pill and the card run in your browser, while the translation leaves from **the machine running DSH**. A tablet or a HarmonyOS PC only displays, so performance there does not matter.
+- No native modules: on ARM64 there is **nothing to compile**, so "unsupported architecture" does not apply.
+- The Web server listens on `127.0.0.1` by default (this machine only). To use it from another device, point `webserver`'s `host` at the machine's LAN address in your profile, then open the printed URL. DSH documents that binding a non-loopback address exposes routes that carry no authentication of their own, so do this only on a trusted network:
+
+```yaml
+- id: webserver
+  name: '@deepseek-ai/dsh-host-webserver'
+  config:
+    host: 192.168.1.20
+```
+
+- The route accepts same-origin requests only, so no other website can call your translation. Loopback, LAN, reverse proxies and the Desktop `dsh-app:` page all work; cross-site calls get 403.
 
 ## Use
 
