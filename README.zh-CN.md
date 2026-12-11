@@ -1,0 +1,96 @@
+# dsh-selection-translate
+
+[English →](README.md)
+
+**在 DeepSeek Harness 里选中任意文字，点「翻译」，中文译文就显示在选区旁边。**
+
+![选中一段文字，出现「翻译」按钮，旁边弹出译文卡片](docs/preview.svg)
+
+DeepSeek Harness（DSH）的回复里常夹着英文。这个插件把任何选区——一条回复、一段报错、一行日志、一个设置项——变成一张带中文译文的小卡片，不用离开页面，也不用切到别的翻译网站。
+
+- **不要 API Key、不要账号、不消耗额度。** 复用 DSH 自带的翻译服务（默认 Bing，可换 Google）。
+- **不用构建。** 纯 JavaScript：一个宿主文件、一个浏览器文件，零运行时依赖。
+- **只有你点的那段文字会离开本机。** 没有后台请求、没有缓存、不写会话日志、不占模型上下文。
+
+## 安装
+
+```sh
+git clone https://github.com/acsxzz/dsh-selection-translate.git
+```
+
+在 DSH 里打开 **Plugins → Add plugin**，选中克隆下来的目录。bundle 会自己启用；如果窗口本来就开着，刷新一次页面即可。
+
+安装方式是「链接目录」，所以别挪走、别删掉这个克隆目录，否则下次启动时插件会失效。
+
+## 怎么用
+
+| 你做什么 | 会发生什么 |
+|---|---|
+| 拖选一段文字 | 选区下方出现 **翻译** 按钮 |
+| 点它 | 卡片显示中文译文 |
+| `Ctrl+Shift+Y`（macOS `⌘+Shift+Y`） | 不点按钮，直接翻译当前选区 |
+| `Esc`、`×`、点别处 | 关闭卡片 |
+| **复制** | 把译文放进剪贴板 |
+
+输入框和编辑器里的选区会被忽略——在那里选区代表"编辑"，不是"阅读"。本来就是中文的选区会在本地识别并跳过，不会发出去。
+
+## 配置
+
+改安装目录里的 `cordis.patch.yml`，然后在 **Plugins** 里把这个 bundle 关掉再打开，配置才生效。
+
+| 字段 | 默认 | 说明 |
+|---|---|---|
+| `provider` | `bing` | `bing` 或 `google`，只支持匿名端点 |
+| `targetLanguage` | `zh-CN` | BCP 47 标签；填 `en` 就是中译英 |
+| `sourceLanguage` | `auto` | `auto`，或写死源语言如 `en` |
+| `maxChars` | `1200` | 单次发送的字符数（翻译服务上限 4000） |
+
+## 怎么实现的
+
+两半，一条路由：
+
+- `index.js`（宿主端）注册 `POST /selection-translate/translate`，把文字转给 DSH 的 `ctx.translator`，返回纯文本。
+- `client.js`（浏览器端）注册进全局的 `shell.overlay` 槽：监听选区、渲染按钮和卡片、调用上面那条路由。
+
+bundle 的 `cordis.patch.yml` 还会挂上 `@deepseek-ai/dsh-experimental-translator`，行 id 叫 `translator`。这和官方「推理翻译」bundle 用的是同一个 id，所以两个都启用也不会重复挂载同一个服务。
+
+## 隐私
+
+- 只有你点「翻译」或按快捷键时，选中的文字才会发出去。
+- 它先到你本机的 DSH 服务，再由它转给 `edge.microsoft.com` / `bing.com` 或 `translate.googleapis.com`（取决于 `provider`）。
+- 请求不带 Cookie、不带凭证、不跟随重定向，也不会自动换提供商。
+- 什么都不持久化：不写会话记录、不做本地缓存、没有统计。
+- 路由只接受同源请求。
+
+## 兼容性
+
+在 DeepSeek Harness `0.2.2-rc.5`（Desktop，Windows）上开发并验证。DSH 的客户端槽和宿主服务接口属于内部接口，版本之间可能变化；新版本 DSH 上不能用的话，欢迎开 issue。
+
+## 常见问题
+
+| 现象 | 原因与处理 |
+|---|---|
+| 按钮显示成 `trigger` 这类键名 | 浏览器端 bundle 是旧的 —— 刷新一次页面 |
+| 提示「翻译服务不可用」 | `translator` 行没挂上 —— 把 bundle 关掉再打开，再检查 **Plugins** 里的行 |
+| 划词后没反应 | 选区在输入框/编辑器里，或者里面没有字母 |
+| 卡片说「选中的内容已经是中文」 | 中译中在本地被跳过了，这是有意的 |
+| 出现红色报错和「重试」 | 匿名端点不通、被限流，或超过 15 秒超时 |
+
+## 开发
+
+| 文件 | 作用 |
+|---|---|
+| `index.js` | 宿主端：路由 + 调 `ctx.translator` |
+| `client.js` | 浏览器端：浮层 UI、选区处理、请求生命周期 |
+| `cordis.patch.yml` | bundle 行与默认配置 |
+| `locale/*.json` | **Plugins** 里显示的插件标题和说明 |
+
+没有构建步骤：浏览器端就是一个 `window.__ModuleLoader__` 工厂，React 从页面模块表里拿，不打包、不编译。
+
+## 许可证
+
+[MIT](LICENSE)
+
+---
+
+如果它帮你少查了一次词典，点个 star 能让更多 DSH 用户找到它。

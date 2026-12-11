@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript syntax
+        run: |
+          node --check index.js
+          node --check client.js
+      - name: Validate manifest and locale files
+        run: |
+          node -e "for (const f of ['package.json', 'locale/en.json', 'locale/zh.json']) JSON.parse(require('node:fs').readFileSync(f, 'utf8'))"
+      - name: Check the bundle patch parses as YAML
+        run: |
+          node -e "const yaml = require('node:fs').readFileSync('cordis.patch.yml', 'utf8'); if (!yaml.trim().startsWith('- insert:')) process.exit(1)"

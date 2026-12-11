@@ -1,0 +1,13 @@
+# Dependencies and local tool output
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Select to translate",
+    "description": "Select text anywhere in the DSH window, click Translate, and read the Chinese translation in place. Reuses the translator shipped with DSH (Bing by default, no key, no account); the selected text leaves the machine only when you click or press the shortcut. No session log, no model context."
+  }
+}

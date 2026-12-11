@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" role="img">
+  <title>Select text, click Translate, read the translation beside the selection</title>
+
+  <!-- the paragraph being read -->
+  <rect x="40" y="86" width="196" height="10" rx="5" fill="#9AA3AF" fill-opacity="0.35"/>
+
+  <!-- the selection -->
+  <rect x="40" y="104" width="232" height="52" rx="6" fill="#2F6FBA" fill-opacity="0.12" stroke="#2F6FBA" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="52" y="114" width="188" height="10" rx="5" fill="#2F6FBA" fill-opacity="0.75"/>
+  <rect x="52" y="132" width="132" height="10" rx="5" fill="#2F6FBA" fill-opacity="0.55"/>
+  <rect x="40" y="176" width="120" height="10" rx="5" fill="#9AA3AF" fill-opacity="0.2"/>
+
+  <!-- translate pill: A -> 文 -->
+  <rect x="40" y="196" width="92" height="30" rx="15" fill="#2F6FBA"/>
+  <path d="M60 219 L66.5 204 L73 219" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M63.4 214.2 H69.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M81 211.5 H92" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M88.6 207.9 L92.2 211.5 L88.6 215.1" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 205.5 V208.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M99.5 210.5 H110.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M110 212.6 L101 219.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M101.6 212.6 L110 219.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- the translation card -->
+  <rect x="252" y="72" width="348" height="176" rx="12" fill="none" stroke="#2F6FBA" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="272" y="92" width="56" height="8" rx="4" fill="#9AA3AF" fill-opacity="0.45"/>
+  <path d="M570 90 L578 98 M578 90 L570 98" stroke="#9AA3AF" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="272" y="120" width="292" height="10" rx="5" fill="#4A5568" fill-opacity="0.55"/>
+  <rect x="272" y="142" width="264" height="10" rx="5" fill="#4A5568" fill-opacity="0.45"/>
+  <rect x="272" y="164" width="180" height="10" rx="5" fill="#4A5568" fill-opacity="0.3"/>
+  <rect x="272" y="204" width="44" height="10" rx="5" fill="#2F6FBA" fill-opacity="0.45"/>
+
+  <!-- request path -->
+  <path d="M148 211 H236" stroke="#2F6FBA" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M232 206 L240 211 L232 216" stroke="#2F6FBA" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

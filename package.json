@@ -1,0 +1,56 @@
+{
+  "name": "dsh-selection-translate",
+  "version": "1.0.0",
+  "description": "Select any text in DeepSeek Harness and translate it to Chinese inline. No API key, no build step, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "acsxzz",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "translation",
+    "chinese",
+    "selection",
+    "popup"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acsxzz/dsh-selection-translate.git"
+  },
+  "homepage": "https://github.com/acsxzz/dsh-selection-translate#readme",
+  "bugs": {
+    "url": "https://github.com/acsxzz/dsh-selection-translate/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

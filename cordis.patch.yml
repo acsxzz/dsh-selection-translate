@@ -1,0 +1,12 @@
+- insert:
+    # Translation backend: the translator shipped with DSH (Bing/Google anonymous
+    # endpoints). Same row id as the official reasoning-translation bundle, so the
+    # two never mount two providers of `ctx.translator`.
+    - id: translator
+      name: '@deepseek-ai/dsh-experimental-translator'
+    - id: selection-translate
+      name: 'dsh-selection-translate'
+      config:
+        provider: bing
+        targetLanguage: zh-CN
+        maxChars: 1200
