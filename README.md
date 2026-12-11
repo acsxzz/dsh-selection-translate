@@ -46,7 +46,8 @@ The plugin does not pick a platform; what changes is **how you run DSH**. Pick o
 Notes:
 
 - `dsh web` is DSH's own Web mode. The printed URL is the full UI — the same Web UI as Desktop; it may carry an access token, so open the complete URL.
-- The plugin has two halves: the pill and the card run in your browser, while the translation leaves from **the machine running DSH**. A tablet or a HarmonyOS PC only displays, so performance there does not matter.
+- The plugin has two halves: the pill and the card run in the browser of the device you are using, while the translation leaves from **the machine running DSH**. A tablet or a HarmonyOS PC only displays and interacts, so performance there does not matter.
+- On touch devices (phones, tablets) select text with a long press; the pill appears once the selection settles. On a keyboard, `Ctrl+Shift+Y` (`⌘+Shift+Y`) works too.
 - No native modules: on ARM64 there is **nothing to compile**, so "unsupported architecture" does not apply.
 - The Web server listens on `127.0.0.1` by default (this machine only). To use it from another device, point `webserver`'s `host` at the machine's LAN address in your profile, then open the printed URL. DSH documents that binding a non-loopback address exposes routes that carry no authentication of their own, so do this only on a trusted network:
 

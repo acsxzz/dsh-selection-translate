@@ -328,6 +328,7 @@ window.__ModuleLoader__.load({
 
         React.useEffect(() => {
           let pending = false;
+          let selectionTimer = null;
           const onMouseUp = (event) => {
             const root = rootRef.current;
             if (root !== null && event.target instanceof Node && root.contains(event.target)) return;
@@ -335,6 +336,15 @@ window.__ModuleLoader__.load({
           };
           const onKeyUp = (event) => {
             if (event.key === 'Shift' || event.key.startsWith('Arrow')) window.setTimeout(adopt, 0);
+          };
+          // Touch selection (long-press and drag handles) fires no mouseup, so follow
+          // selectionchange too. An empty selection is left to the pointer paths, which
+          // keeps the card open while its own buttons are clicked.
+          const onSelectionChange = () => {
+            const selection = window.getSelection();
+            if (selection === null || selection.isCollapsed) return;
+            if (selectionTimer !== null) window.clearTimeout(selectionTimer);
+            selectionTimer = window.setTimeout(adopt, 220);
           };
           const onKeyDown = (event) => {
             if (event.key === 'Escape') {
@@ -367,12 +377,15 @@ window.__ModuleLoader__.load({
           document.addEventListener('mouseup', onMouseUp);
           document.addEventListener('keyup', onKeyUp);
           document.addEventListener('keydown', onKeyDown);
+          document.addEventListener('selectionchange', onSelectionChange);
           document.addEventListener('scroll', onViewportChange, true);
           window.addEventListener('resize', onViewportChange);
           return () => {
+            if (selectionTimer !== null) window.clearTimeout(selectionTimer);
             document.removeEventListener('mouseup', onMouseUp);
             document.removeEventListener('keyup', onKeyUp);
             document.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('selectionchange', onSelectionChange);
             document.removeEventListener('scroll', onViewportChange, true);
             window.removeEventListener('resize', onViewportChange);
           };
