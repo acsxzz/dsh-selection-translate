@@ -18,9 +18,14 @@ DeepSeek Harness replies often contain English I cannot read. I need a select-to
 
 DeepSeek Harness (DSH) models sometimes answer in English. This plugin turns any selection — a reply, a stack trace, a log line, a settings label — into a small card with a Chinese translation, without leaving the page or switching tabs.
 
-- **No API key, no account, no quota.** It reuses the translator service that ships with DSH (Bing by default, Google optional).
-- **Nothing to build.** Plain JavaScript: one host file, one browser file, zero runtime dependencies.
-- **Only the text you click leaves your machine.** No background requests, no cache, nothing written to the session log, no model context.
+## Why it is worth installing
+
+- **Small.** Two JavaScript files, about 790 lines and 30 KB of code, with no runtime dependencies and no build step — the whole repository is 54 KB.
+- **Fast.** Select text, click once, or press `Ctrl+Shift+Y`; the translation appears beside the selection — no modal, no page switch, no extra tab.
+- **Free.** Reuses the translator that ships with DSH (Bing by default, Google optional): no key, no account, no model quota.
+- **Clean.** Only the text you click leaves the machine: nothing cached, no session log, no model context.
+- **Steady.** You can close it mid-request; failures give a clear message plus Retry; requests time out after 15 s; the popover follows the selection while the page scrolls.
+- **Device-agnostic.** Plain JavaScript: Windows, macOS and Linux behave the same on x64 or ARM64, and a HarmonyOS PC, tablet or phone can select text through its browser.
 
 ## Install
 
