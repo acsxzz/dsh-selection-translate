@@ -5,7 +5,12 @@
 
 [中文说明 →](README.zh-CN.md)
 
+**Select-to-translate for DSH**
+
 **Select any text inside DeepSeek Harness, click Translate, and read it in Chinese — right next to what you selected.**
+
+So far this is English only, and I built it on a Windows machine. If you are on a Mac or a HarmonyOS PC, take the prompt below and let your own AI generate the plugin:
+DeepSeek Harness replies often contain English I cannot read. I need a select-to-translate feature, and it should turn on automatically every time I start DSH.
 
 ![A selected paragraph, a Translate pill, and the translated card beside it](docs/preview.svg)
 
