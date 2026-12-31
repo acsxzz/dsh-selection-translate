@@ -1,7 +1,7 @@
 # dsh-selection-translate
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-0.2.x-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.2.x%2B0.4.0-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
 
 [中文说明 →](README.md)
 
@@ -107,7 +107,7 @@ The bundle's `cordis.patch.yml` also mounts `@deepseek-ai/dsh-experimental-trans
 
 ## Compatibility
 
-Built and verified against DeepSeek Harness `0.2.2-rc.5` (Desktop, Windows). DSH's client slot and host service APIs are internals and can change between releases; if a newer DSH breaks the plugin, open an issue.
+Built and verified against DeepSeek Harness `0.2.2-rc.5` (Desktop, Windows), and confirmed compatible with `0.4.0` (`0.4.0-rc.1`): the bundle mounts and select-to-translate works as before. `package.json` declares `engines.dsh: >=0.2.2-rc.5`. DSH's client slot and host service APIs are internals and can change between releases; if a newer DSH breaks the plugin, open an issue.
 
 ## Troubleshooting
 

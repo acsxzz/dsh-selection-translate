@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-31
+
+- Verified compatibility with DeepSeek Harness `0.4.0` (`0.4.0-rc.1`) in addition to the original `0.2.2-rc.5`, and declared `engines.dsh: >=0.2.2-rc.5` in `package.json`.
+- Updated the DSH compatibility badge and compatibility notes in both the Chinese and English READMEs.
+
 ## 1.0.1 — 2026-12-11
 
 - The translate route now accepts any page served by the same host (loopback, LAN address, reverse proxy, Desktop `dsh-app:`), while still rejecting cross-site calls with 403. Previously only loopback origins were accepted, which broke use from another device.

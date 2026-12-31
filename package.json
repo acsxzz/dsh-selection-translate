@@ -1,10 +1,13 @@
 {
   "name": "dsh-selection-translate",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Select any text in DeepSeek Harness and translate it to Chinese inline. No API key, no build step, zero dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "acsxzz",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",

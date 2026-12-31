@@ -1,7 +1,7 @@
 # dsh-selection-translate
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-0.2.x-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.2.x%2B0.4.0-2F6FBA)](https://github.com/deepseek-ai/deepseek-harness)
 
 [English →](README.en.md)
 
@@ -107,7 +107,7 @@ bundle 的 `cordis.patch.yml` 还会挂上 `@deepseek-ai/dsh-experimental-transl
 
 ## 兼容性
 
-在 DeepSeek Harness `0.2.2-rc.5`（Desktop，Windows）上开发并验证。DSH 的客户端槽和宿主服务接口属于内部接口，版本之间可能变化；新版本 DSH 上不能用的话，欢迎开 issue。
+在 DeepSeek Harness `0.2.2-rc.5`（Desktop，Windows）上开发并验证，并已在 `0.4.0`（`0.4.0-rc.1`）上实测兼容：插件照常挂载、划词翻译可用。`package.json` 声明最低版本 `engines.dsh: >=0.2.2-rc.5`。DSH 的客户端槽和宿主服务接口属于内部接口，版本之间可能变化；新版本 DSH 上不能用的话，欢迎开 issue。
 
 ## 常见问题
 
